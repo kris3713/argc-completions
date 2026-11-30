@@ -3,13 +3,11 @@
 
 # @flag --access                             : Enable remote spice access support.
 # @flag --braille                            : Enable braille support.
-# @flag --cpu-pinning                        : Choose which host cores correspond to which guest cores.
 # @flag --delete-disk                        : Delete the disk image and EFI variables
 # @flag --delete-vm                          : Delete the entire VM and its configuration
 # @flag --display                            : Select display backend.
 # @flag --fullscreen                         : Starts VM in full screen mode (Ctl+Alt+f to exit)
 # @flag --ignore-msrs-always                 : Configure KVM to always ignore unhandled machine-specific registers
-# @flag --ignore-tsc-warning                 : Skip TSC stability warning for macOS VMs on AMD
 # @flag --kill                               : Kill the VM process if it is running
 # @flag --offline                            : Override all network settings and start the VM offline
 # @flag --shortcut                           : Create a desktop shortcut

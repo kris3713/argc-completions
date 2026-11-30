@@ -54,7 +54,6 @@ bridge::transformations::list() {
 # @option -o --output <dir>                The output directory for the Kubernetes resources (default "out")
 # @option --templates <dir>                Directory containing transformation templates
 # @option -t --transformation* <string>    Transformation to apply to compose model (default: docker/compose-bridge-kubernetes)
-# @flag -y --yes                           Assume "yes" to the output directory overwrite prompt.
 bridge::convert() {
     :;
 }
@@ -286,7 +285,7 @@ pause() {
 # }} docker-compose pause
 
 # {{ docker-compose port
-# @cmd List port mappings or print the public port for a specific mapping for the service
+# @cmd Print the public port for a port binding
 # @flag --dry-run                Execute command in dry run mode
 # @option --index <int>          Index of the container if service has multiple replicas
 # @option --protocol <string>    tcp or udp (default "tcp")
@@ -344,10 +343,10 @@ pull() {
 
 # {{ docker-compose push
 # @cmd Push service images
-# @flag --dry-run           Execute command in dry run mode
-# @flag --ignore-missing    Skip images that are not available locally instead of failing to push them
-# @flag --include-deps      Also push images of services declared as dependencies
-# @flag -q --quiet          Push without printing progress information
+# @flag --dry-run                 Execute command in dry run mode
+# @flag --ignore-push-failures    Push what it can and ignores images with push failures
+# @flag --include-deps            Also push images of services declared as dependencies
+# @flag -q --quiet                Push without printing progress information
 # @arg service*[`_choice_service`]
 push() {
     :;
@@ -390,9 +389,8 @@ rm() {
 # @flag -i --interactive                           Keep STDIN open even if not attached (default true)
 # @option -l --label* <string>                     Add or override a label
 # @option --name <string>                          Assign a name to the container
+# @flag -T --no-TTY                                Disable pseudo-TTY allocation (default: auto-detected) (default true)
 # @flag --no-deps                                  Don't start linked services
-# @flag --no-recreate                              If dependent containers already exist, don't recreate them, even if their configuration diverged
-# @flag -T --no-tty                                Disable pseudo-TTY allocation (default: auto-detected) (default true)
 # @option -p --publish* <string>                   Publish a container's port(s) to the host
 # @option --pull[always|missing|never] <string>    Pull image before running (default "policy")
 # @flag -q --quiet                                 Don't print anything to STDOUT
@@ -425,9 +423,7 @@ scale() {
 
 # {{ docker-compose start
 # @cmd Start services
-# @flag --dry-run                 Execute command in dry run mode
-# @flag --wait                    Wait for services to be running|healthy.
-# @option --wait-timeout <int>    Maximum duration in seconds to wait for the project to be running|healthy
+# @flag --dry-run    Execute command in dry run mode
 # @arg service*[`_choice_service`]
 start() {
     :;
@@ -436,9 +432,7 @@ start() {
 
 # {{ docker-compose stats
 # @cmd Display a live stream of container(s) resource usage statistics
-# @flag --aggregate            Show one line per project, summing the resource usage of its containers (only 'table' and 'json' formats)
 # @flag -a --all               Show all containers (default shows just running)
-# @flag --all-projects         Show the containers of all projects instead of the current one, with their project (only 'table' and 'json' formats)
 # @flag --dry-run              Execute command in dry run mode
 # @option --format <string>    Format output using a custom template:
 # @flag --no-stream            Disable streaming stats and only pull the first result
@@ -505,7 +499,7 @@ unpause() {
 # @option --scale <scale>                          Scale SERVICE to NUM instances.
 # @option -t --timeout <int>                       Use this timeout in seconds for container shutdown when attached or when containers are already running
 # @flag --timestamps                               Show timestamps
-# @flag --wait                                     Wait for services to be running|healthy, streaming their logs unless --detach is set
+# @flag --wait                                     Wait for services to be running|healthy.
 # @option --wait-timeout <int>                     Maximum duration in seconds to wait for the project to be running|healthy
 # @flag -w --watch                                 Watch source code and rebuild/refresh containers when files are updated.
 # @flag -y --yes                                   Assume "yes" as answer to all prompts and run non-interactively

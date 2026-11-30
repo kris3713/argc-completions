@@ -7,6 +7,39 @@
 # @flag -h           Show help and usage information
 # @flag --help       Show help and usage information
 
+# {{ git-credential-manager get
+# @cmd [Git] Return a stored credential
+# @flag --no-ui    Do not use graphical user interface prompts
+# @flag -?         Show help and usage information
+# @flag -h         Show help and usage information
+# @flag --help     Show help and usage information
+get() {
+    :;
+}
+# }} git-credential-manager get
+
+# {{ git-credential-manager store
+# @cmd [Git] Store a credential
+# @flag --no-ui    Do not use graphical user interface prompts
+# @flag -?         Show help and usage information
+# @flag -h         Show help and usage information
+# @flag --help     Show help and usage information
+store() {
+    :;
+}
+# }} git-credential-manager store
+
+# {{ git-credential-manager erase
+# @cmd [Git] Erase a stored credential
+# @flag --no-ui    Do not use graphical user interface prompts
+# @flag -?         Show help and usage information
+# @flag -h         Show help and usage information
+# @flag --help     Show help and usage information
+erase() {
+    :;
+}
+# }} git-credential-manager erase
+
 # {{ git-credential-manager configure
 # @cmd Configure Git Credential Manager as the Git credential helper
 # @flag --system    Modify the system-wide Git configuration instead of the current user
@@ -34,7 +67,6 @@ unconfigure() {
 # {{ git-credential-manager diagnose
 # @cmd Run diagnostics and gather logs to diagnose problems with Git Credential Manager
 # @option -o --output <output>    Output directory for diagnostic logs.
-# @flag --strict                  Exit with a non-zero code if diagnostic warnings are present.
 # @flag --no-ui                   Do not use graphical user interface prompts
 # @flag -?                        Show help and usage information
 # @flag -h                        Show help and usage information
